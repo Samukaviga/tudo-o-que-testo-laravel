@@ -24,6 +24,9 @@ Route::post('/products/store', function () {
         'title' => $request->title
     ]);*/
 
+    request()->validate(['title' => ['required', 'max:255']]);
+
+
     Product::query()->create(request()->only('title'));
 
     return response()->json('', 201);
