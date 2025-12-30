@@ -11,7 +11,6 @@ Route::get('/', function () {
 
 Route::get('/products', function () {
 
-
     return view('products', ['products' => Product::all() ]);
 
 });
@@ -19,24 +18,16 @@ Route::get('/products', function () {
 
 Route::post('/products/store', function () {
 
-    /*
-    $product = Product::create([
-        'title' => $request->title
-    ]);*/
-
     request()->validate(['title' => ['required', 'max:255']]);
 
-
-    Product::query()->create(request()->only('title'));
+    Product::query()->create(request()->only('title', 'owner_id'));
 
     return response()->json('', 201);
-
-
 
 })->name('product.store');
 
 
-Route::put('/products/{product}', function (Product $product, Request $request) {
+Route::put('/products/{product}', function (Product $product, Request $request){
 
     $product->title = $request->title;
     $product->save();
