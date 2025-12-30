@@ -3,6 +3,7 @@
 use App\Models\Product;
 
 use App\Models\User;
+use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertDatabaseCount;
 use function Pest\Laravel\assertDatabaseEmpty;
 use function Pest\Laravel\assertDatabaseHas;
@@ -15,7 +16,9 @@ it('should be able a create the product', function () {
 
     $user = User::factory()->create();
 
-    $this->post(route('product.store'), ['title' => 'Titulo qualquer', 'owner_id' => $user->id])
+    actingAs($user);
+
+    $this->post(route('product.store'), ['title' => 'Titulo qualquer'])
         ->assertCreated();
 
     assertDatabaseHas('products', ['title' => 'Titulo qualquer']);
