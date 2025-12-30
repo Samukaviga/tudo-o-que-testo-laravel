@@ -4,6 +4,7 @@ use App\Jobs\ImportProductsJob;
 use App\Mail\WelcomeEmail;
 use App\Models\Product;
 use App\Models\User;
+use App\Notifications\NewProductionNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
@@ -25,6 +26,8 @@ Route::post('/products/store', function () {
     request()->validate(['title' => ['required', 'max:255']]);
 
     Product::query()->create(request()->only('title', 'owner_id'));
+
+    auth()->user()->notify(new NewProductionNotification());
 
     return response()->json('', 201);
 
