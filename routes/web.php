@@ -1,6 +1,8 @@
 <?php
 
+use App\Mail\WelcomeEmail;
 use App\Models\Product;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -57,3 +59,12 @@ Route::delete('/products/{product}', function (Product $product) {
 
 
  })->name('product.soft-delete');
+
+
+Route::post('/sending-email/{user}', function (User $user) {
+
+    Mail::to($user)->send(new WelcomeEmail($user));
+
+    return response()->json('', 200);
+
+})->name('sending-email');
