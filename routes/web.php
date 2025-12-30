@@ -1,9 +1,11 @@
 <?php
 
+use App\Jobs\ImportProductsJob;
 use App\Mail\WelcomeEmail;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -68,3 +70,12 @@ Route::post('/sending-email/{user}', function (User $user) {
     return response()->json('', 200);
 
 })->name('sending-email');
+
+
+Route::post('/product/import', function () {
+
+    $data = request()->get('data');
+
+    dispatch(new ImportProductsJob($data, auth()->id()));
+
+})->name('product.import');
