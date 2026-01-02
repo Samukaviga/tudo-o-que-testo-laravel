@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\CreateProductAction;
+use App\Http\Middleware\TestingMiddleware;
 use App\Jobs\ImportProductsJob;
 use App\Mail\WelcomeEmail;
 use App\Models\Product;
@@ -82,3 +83,10 @@ Route::post('/product/import', function () {
     dispatch(new ImportProductsJob($data, auth()->id()));
 
 })->name('product.import');
+
+
+Route::get('/secure-route', function () {
+
+    return response()->json('', 200);
+
+})->middleware(TestingMiddleware::class)->name('secure-route');
