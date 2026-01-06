@@ -90,3 +90,12 @@ Route::get('/secure-route', function () {
     return response()->json('', 200);
 
 })->middleware(TestingMiddleware::class)->name('secure-route');
+
+
+Route::post('/upload-avatar', function () {
+
+    $data = request()->get('avatar');
+
+   // dispatch(new ImportProductsJob($data, auth()->id()));
+
+})->name('upload-avatar');
